@@ -1,136 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KING AI PRO</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#080d19;
-color:white;
-font-family:Arial,sans-serif;
-}
-header{
-padding:22px;
-text-align:center;
-background:#101b32;
-border-bottom:1px solid #173e68;
-}
-.logo{font-size:27px;font-weight:bold;color:#00d9ff}
-header p{color:#aabbd0}
-.container{max-width:850px;margin:auto;padding:20px}
-.hero{text-align:center;padding:35px 5px}
-.hero h1{font-size:32px}
-.hero span{color:#00d9ff}
-.card{
-background:#111d32;
-padding:20px;
-border:1px solid #203a5c;
-border-radius:15px;
-margin:18px 0;
-}
-h2{color:#00d9ff}
-textarea,select{
-width:100%;
-padding:13px;
-margin:10px 0;
-background:#081326;
-color:white;
-border:1px solid #315477;
-border-radius:9px;
-font-size:16px;
-}
-button{
-background:#00cfff;
-color:#00101b;
-border:0;
-padding:13px 18px;
-border-radius:9px;
-font-weight:bold;
-font-size:15px;
-cursor:pointer;
-}
-button:active{opacity:.7}
-.output{
-background:#07111f;
-padding:14px;
-border-radius:9px;
-margin-top:12px;
-min-height:45px;
-overflow-wrap:anywhere;
-}
-footer{text-align:center;color:#91a4ba;padding:30px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING AI PRO - Smart AI Tools Platform</title>
+  <style>
+    :root {
+      --bg-dark: #05080f;
+      --card-bg: #0b1120;
+      --neon-blue: #00f3ff;
+      --neon-glow: 0 0 12px rgba(0, 243, 255, 0.5);
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; padding-bottom: 50px; }
+    header { background: linear-gradient(180deg, #091326 0%, var(--bg-dark) 100%); border-bottom: 1px solid rgba(0, 243, 255, 0.25); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--neon-blue); text-shadow: var(--neon-glow); letter-spacing: 1px; }
+    .lang-btn { background: transparent; color: var(--neon-blue); border: 1.5px solid var(--neon-blue); padding: 6px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; box-shadow: var(--neon-glow); transition: 0.3s; }
+    .lang-btn:active { background: var(--neon-blue); color: #000; }
+    .hero { text-align: center; padding: 35px 15px 25px; }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 8px; background: linear-gradient(90deg, #fff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 15px; display: grid; gap: 20px; }
+    .tool-card { background: var(--card-bg); border: 1px solid rgba(0, 243, 255, 0.2); border-radius: 14px; padding: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); transition: 0.3s; }
+    .tool-card:hover { border-color: var(--neon-blue); box-shadow: var(--neon-glow); }
+    .tool-title { font-size: 1.2rem; color: var(--neon-blue); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    input[type="text"] { width: 100%; padding: 12px 14px; background: #04070d; border: 1px solid #1e293b; border-radius: 8px; color: #fff; font-size: 0.95rem; margin-bottom: 12px; outline: none; }
+    input[type="text"]:focus { border-color: var(--neon-blue); box-shadow: 0 0 8px rgba(0, 243, 255, 0.3); }
+    .gen-btn { background: var(--neon-blue); color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; width: 100%; box-shadow: var(--neon-glow); transition: 0.2s; }
+    .gen-btn:active { transform: scale(0.98); }
+    .output-box { margin-top: 14px; background: #04070d; border-left: 3px solid var(--neon-blue); padding: 12px; border-radius: 6px; font-size: 0.9rem; color: #cbd5e1; min-height: 48px; white-space: pre-wrap; }
+    footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.85rem; }
+  </style>
 </head>
 <body>
-
-<header>
-<div class="logo">👑 KING AI PRO</div>
-<p>Your Smart AI World</p>
-</header>
-
-<div class="container">
-
-<div class="hero">
-<h1>Welcome to <span>KING AI PRO</span></h1>
-<p>Your Free AI Tools Platform</p>
-</div>
-
-<div class="card">
-<h2>✍️ AI Story Generator</h2>
-<textarea id="story" placeholder="Enter your story topic..."></textarea>
-<button onclick="storyGen()">Generate Story</button>
-<div class="output" id="storyOut">Your story will appear here.</div>
-</div>
-
-<div class="card">
-<h2>🎬 YouTube Title Generator</h2>
-<textarea id="video" placeholder="Enter your video topic..."></textarea>
-<button onclick="titleGen()">Generate Titles</button>
-<div class="output" id="titleOut">Your titles will appear here.</div>
-</div>
-
-<div class="card">
-<h2>📱 Instagram Caption Generator</h2>
-<textarea id="caption" placeholder="Enter your post topic..."></textarea>
-<button onclick="captionGen()">Generate Caption</button>
-<div class="output" id="captionOut">Your caption will appear here.</div>
-</div>
-
-</div>
-
-<footer>
-© 2026 KING AI PRO | Made with ❤️
-</footer>
-
-<script>
-function storyGen(){
-let t=document.getElementById("story").value.trim();
-if(!t)return alert("Enter a story topic");
-document.getElementById("storyOut").innerText=
-"एक समय की बात है। "+t+
-" की कहानी बहुत दिलचस्प थी। इस कहानी से हमें सीख मिलती है कि मेहनत और हिम्मत से हर मुश्किल का सामना किया जा सकता है।";
-}
-function titleGen(){
-let t=document.getElementById("video").value.trim();
-if(!t)return alert("Enter a video topic");
-document.getElementById("titleOut").innerText=
-"🔥 "+t+" | Amazing Video\n"+
-"😱 "+t+" देखकर हैरान रह जाओगे!\n"+
-"⭐ "+t+" की सबसे शानदार कहानी\n"+
-"🚀 "+t+" | Must Watch!";
-}
-function captionGen(){
-let t=document.getElementById("caption").value.trim();
-if(!t)return alert("Enter a post topic");
-document.getElementById("captionOut").innerText=
-"✨ "+t+" ✨\n"+
-"हर दिन कुछ नया सीखो और आगे बढ़ते रहो! ❤️\n"+
-"#KingAIPro #Trending #Instagram #Explore";
-}
-</script>
-
-</body>
-  </html>
+  <header>
+    <div class="logo">👑 KING AI PRO</div>
+    <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">English</button>
+  </header>
+  <section class="hero">
+    <h1 id="heroTitle">KING AI PRO में आपका स्वागत है</h1>
+    <p id="heroSub">आपका अपना प्रीमियम और फ्री AI टूल्स प्लेटफॉर्म</p>
+  </section>
+  <div class="container">
+    <div class="tool-card">
+      <div class="tool-title" id="t1Title">✍️ AI कहानी जनरेटर (Story Generator)</div>
+      <input type="text" id="input1" placeholder="कहानी का विषय लिखें..." />
+      <button class="gen-btn" onclick="runTool(1)" id="btn1">कहानी बनाएं</button>
+      <div class="output-box" id="out1">यहाँ आपकी AI कहानी दिखाई देगी...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t2Title">🎬 YouTube टाइटल जनरेटर</div>
+      <input type="text" id="input2" placeholder="वीडियो का विषय लिखें..." />
+      <button class="gen-btn" onclick="runTool(2)" id="btn2">टाइटल बनाएं</button>
+      <div class="output-box" id="out2">यहाँ वायरल YouTube टाइटल दिखाई देंगे...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t3Title">📸 Instagram कैप्शन जनरेटर</div>
+      <input type="text" id="input3" placeholder="फोटो या रील के बारे में लिखें..." />
+      <button class="gen-btn" onclick="runTool(3)" id="btn3">कैप्शन बनाएं</button>
+      <div class="output-box" id="out3">यहाँ आकर्षक कैप्शन दिखाई देंगे...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t4Title">🖼️ AI थंबनेल आइडिया और प्रॉम्प्ट मेकर</div>
+      <input type="text" id="input4" placeholder="वीडियो का टॉपिक लिखें..." />
+      <button class="gen-btn" onclick="runTool(4)" id="btn4">थंबनेल डिजाइन बनाएं</button>
+      <div class="output-box" id="out4">यहाँ थंबनेल का डिजाइन आइडिया और AI प्रॉम्प्ट दिखेगा...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t5Title">🛡️ AI लोगो आइडिया और प्रॉम्प्ट मेकर</div>
+      <input type="text" id="input5" placeholder="अपने ब्रांड या चैनल का नाम लिखें..." />
+      <button class="gen-btn" onclick="runTool(5)" id="btn5">लोगो डिजाइन बनाएं</button>
+      <div class="output-box" id="out5">यहाँ प्रोफेशनल लोगो का कॉन्सेप्ट दिखेगा...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t6Title">🎨 AI फोटो जनरेटर</div>
+      <input type="text" id="input6" placeholder="कैसी फोटो बनानी है, यहाँ लिखें..." />
+      <button class="gen-btn" onclick="runTool(6)" id="btn6">फोटो बनाएं</button>
+      <div class="output-box" id="out6">यहाँ आपकी AI इमेज तैयार होकर दिखेगी...</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title" id="t7Title">#️⃣ AI हैशटैग जनरेटर</div>
+      <input type="text" id="input7" placeholder="पोस्ट या वीडियो का विषय लिखें..." />
+      <button class="gen-btn" onclick="runTool(7)" id="btn7">हैशटैग निकालें</button>
+      <div class="output-box" id="out7">यहाँ ट्रेंडिंग हैशटैग दिखाई देंगे...</div>
+    </div>
+  </div>
+  <footer id="footerText">© 2026 KING AI PRO | सर्वाधिकार सुरक्षित</footer>
+  <script>
+    let currentLang = 'hi';
+    const translations = {
+      hi: {
+        langBtn: 'English', heroTitle: 'KING AI PRO में आपका स्वागत है', heroSub: 'आपका अपना प्रीमियम और फ्री AI टूल्स प्लेटफॉर्म',
+        t1Title: '✍️ AI कहानी जनरेटर (Story Generator)', p1: 'कहानी का विषय लिखें...', b1: 'कहानी बनाएं', o1: 'यहाँ आपकी AI कहानी दिखाई देगी...',
+        t2Title: '🎬 YouTube टाइटल जनरेटर', p2: 'वीडियो का विषय लिखें...', b2: 'टाइटल बनाएं', o2: 'यहाँ वायरल YouTube टाइटल दिखाई देंगे...',
+        t3Title: '📸 Instagram कैप्शन जनरेटर', p3: 'फोटो या रील के बारे में लिखें...', b3: 'कैप्शन बनाएं', o3: 'यहाँ आकर्षक कैप्शन दिखाई देंगे...',
+        t4Title: '🖼️ AI थंबनेल आइडिया और प्रॉम्प्ट मेकर', p4: 'वीडियो का टॉपिक लिखें...', b4: 'थंबनेल डिजाइन बनाएं', o4: 'यहाँ थंबनेल का डिजाइन आइडिया और AI प्रॉम्प्ट दिखेगा...',
+        t5Title: '🛡️ AI लोगो आइडिया और प्रॉम्प्ट मेकर', p5: 'अपने ब्रांड या चैनल का नाम लिखें...', b5: 'लोगो डिजाइन बनाएं', o5: 'यहाँ प्रोफेशनल लोगो का कॉन्सेप्ट दिखेगा...',
+        t6Title: '🎨 AI फोटो जनरेटर', p6: 'कैसी फोटो बनानी है, यहाँ लिखें...', b6: 'फोटो बनाएं', o6: 'यहाँ आपकी AI इमेज तैयार होकर दिखेगी...',
+        t7Title: '#️⃣ AI हैशटैग जनरेटर', p7: 'पोस्ट या वीडियो का विषय लिखें...', b7: 'हैशटैग निकालें', o7: 'यहाँ ट्रेंडिंग हैशटैग दिखाई देंगे...',
+        footer: '© 2026 KING AI PRO | सर्वाधिकार सुरक्षित', emptyWarn: 'कृपया पहले कुछ लिखें!',
+        demoMsg: '⏳ AI Backend जोड़ने की तैयारी पूरी है! अगले स्टेप में हम इसे असली AI API से जोड़ेंगे।'
+      },
+      en: {
+        langBtn: 'हिंदी', heroTitle: 'Welcome to KING AI PRO', heroSub: 'Your Premium & Free Smart AI Tools Platform',
+        t1Title: '✍️ AI Story Generator', p1: 'Enter your story topic...', b1: 'Generate Story', o1: 'Your AI story will appear here...',
+        t2Title: '🎬 YouTube Title Generator', p2: 'Enter your video topic...', b2: 'Generate Titles', o2: 'Viral YouTube titles will appear here...',
+        t3Title: '📸 Instagram Caption Generator', p3: 'Describe your photo or reel...', b3: 'Generate Captions', o3: 'Catchy captions will appear here...',
+        t4Title: '🖼️ AI Thumbnail Maker', p4: 'Enter your video topic...', b4: 'Generate Thumbnail Idea', o4: 'Thumbnail concept & AI prompt will appear here...',
+        t5Title: '🛡️ AI Logo Maker', p5: 'Enter your brand or channel name...', b5: 'Generate Logo Concept', o5: 'Professional logo concept will appear here...',
+        t6Title: '🎨 AI Photo Generator', p6: 'Describe the image you want to create...', b6: 'Generate Photo', o6: 'Your generated AI image will appear here...',
+        t7Title: '#️⃣ AI Hashtag Generator', p7: 'Enter your post or video topic...', b7: 'Generate Hashtags', o7: 'Trending hashtags will appear here...',
+        footer: '© 2026 KING AI PRO | All Rights Reserved', emptyWarn: 'Please enter a topic first!',
+        demoMsg: '⏳ Frontend ready! In the next step, we will connect this to our secure AI Backend.'
+      }
+    };
+    function toggleLanguage() {
+      currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      const t = translations[currentLang];
+      document.getElementById('langToggle').innerText = t.langBtn;
+      document.getElementById('heroTitle').innerText = t.heroTitle;
+      document.getElementById('heroSub').innerText = t.heroSub;
+      document.getElementById('footerText').innerText = t.footer;
+      for (let i = 1; i <= 7; i++) {
+        document.getElementById(`t${i}Title`).innerText = t[`t${i}Title`];
+        document.getElementById(`input${i}`).placeholder = t[`p${i}`];
+        document.getElementById(`btn${i}`).innerText = t[`b${i}`];
+        document.getElementById(`out${i}`).innerText = t[`o${i}`];
+      }
+    }
+    function runTool(toolNum) {
+      const val = document.getElementById(`input${toolNum}`).value.trim();
+      const out = document.getElementById(`out${toolNum}`);
+      const t = translations[currentLang];
