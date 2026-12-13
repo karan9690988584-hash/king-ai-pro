@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING AI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080d19;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px;
+text-align:center;
+background:#101b32;
+border-bottom:1px solid #173e68;
+}
+.logo{font-size:27px;font-weight:bold;color:#00d9ff}
+header p{color:#aabbd0}
+.container{max-width:850px;margin:auto;padding:20px}
+.hero{text-align:center;padding:35px 5px}
+.hero h1{font-size:32px}
+.hero span{color:#00d9ff}
+.card{
+background:#111d32;
+padding:20px;
+border:1px solid #203a5c;
+border-radius:15px;
+margin:18px 0;
+}
+h2{color:#00d9ff}
+textarea,select{
+width:100%;
+padding:13px;
+margin:10px 0;
+background:#081326;
+color:white;
+border:1px solid #315477;
+border-radius:9px;
+font-size:16px;
+}
+button{
+background:#00cfff;
+color:#00101b;
+border:0;
+padding:13px 18px;
+border-radius:9px;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+button:active{opacity:.7}
+.output{
+background:#07111f;
+padding:14px;
+border-radius:9px;
+margin-top:12px;
+min-height:45px;
+overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#91a4ba;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 KING AI PRO</div>
+<p>Your Smart AI World</p>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<h1>Welcome to <span>KING AI PRO</span></h1>
+<p>Your Free AI Tools Platform</p>
+</div>
+
+<div class="card">
+<h2>✍️ AI Story Generator</h2>
+<textarea id="story" placeholder="Enter your story topic..."></textarea>
+<button onclick="storyGen()">Generate Story</button>
+<div class="output" id="storyOut">Your story will appear here.</div>
+</div>
+
+<div class="card">
+<h2>🎬 YouTube Title Generator</h2>
+<textarea id="video" placeholder="Enter your video topic..."></textarea>
+<button onclick="titleGen()">Generate Titles</button>
+<div class="output" id="titleOut">Your titles will appear here.</div>
+</div>
+
+<div class="card">
+<h2>📱 Instagram Caption Generator</h2>
+<textarea id="caption" placeholder="Enter your post topic..."></textarea>
+<button onclick="captionGen()">Generate Caption</button>
+<div class="output" id="captionOut">Your caption will appear here.</div>
+</div>
+
+</div>
+
+<footer>
+© 2026 KING AI PRO | Made with ❤️
+</footer>
+
+<script>
+function storyGen(){
+let t=document.getElementById("story").value.trim();
+if(!t)return alert("Enter a story topic");
+document.getElementById("storyOut").innerText=
+"एक समय की बात है। "+t+
+" की कहानी बहुत दिलचस्प थी। इस कहानी से हमें सीख मिलती है कि मेहनत और हिम्मत से हर मुश्किल का सामना किया जा सकता है।";
+}
+function titleGen(){
+let t=document.getElementById("video").value.trim();
+if(!t)return alert("Enter a video topic");
+document.getElementById("titleOut").innerText=
+"🔥 "+t+" | Amazing Video\n"+
+"😱 "+t+" देखकर हैरान रह जाओगे!\n"+
+"⭐ "+t+" की सबसे शानदार कहानी\n"+
+"🚀 "+t+" | Must Watch!";
+}
+function captionGen(){
+let t=document.getElementById("caption").value.trim();
+if(!t)return alert("Enter a post topic");
+document.getElementById("captionOut").innerText=
+"✨ "+t+" ✨\n"+
+"हर दिन कुछ नया सीखो और आगे बढ़ते रहो! ❤️\n"+
+"#KingAIPro #Trending #Instagram #Explore";
+}
+</script>
+
+</body>
+  </html>
