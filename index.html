@@ -19,7 +19,8 @@
     .title { font-size: 1.15rem; color: var(--neon); margin-bottom: 10px; font-weight: bold; }
     input { width: 100%; padding: 12px; background: #04070d; border: 1px solid #1e293b; border-radius: 8px; color: #fff; margin-bottom: 10px; }
     .btn { background: var(--neon); color: #000; border: none; padding: 11px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; box-shadow: var(--glow); }
-    .out { margin-top: 12px; background: #04070d; border-left: 3px solid var(--neon); padding: 10px; border-radius: 6px; font-size: 0.9rem; color: #cbd5e1; white-space: pre-wrap; }
+    .out { margin-top: 12px; background: #04070d; border-left: 3px solid var(--neon); padding: 12px; border-radius: 6px; font-size: 0.95rem; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
+    .out img { max-width: 100%; border-radius: 8px; margin-top: 8px; border: 1px solid var(--neon); }
   </style>
 </head>
 <body>
@@ -53,14 +54,14 @@
     <div class="card">
       <div class="title" id="t4">🖼️ AI थंबनेल मेकर</div>
       <input type="text" id="i4" placeholder="वीडियो का टॉपिक लिखें..." />
-      <button type="button" class="btn" id="b4" onclick="run(4)">थंबनेल आइडिया बनाएं</button>
-      <div class="out" id="o4">यहाँ थंबनेल डिजाइन आइडिया दिखेगा...</div>
+      <button type="button" class="btn" id="b4" onclick="run(4)">थंबनेल बनाएं</button>
+      <div class="out" id="o4">यहाँ थंबनेल डिजाइन और फोटो दिखेगी...</div>
     </div>
     <div class="card">
       <div class="title" id="t5">🛡️ AI लोगो मेकर</div>
       <input type="text" id="i5" placeholder="ब्रांड या चैनल का नाम लिखें..." />
-      <button type="button" class="btn" id="b5" onclick="run(5)">लोगो आइडिया बनाएं</button>
-      <div class="out" id="o5">यहाँ लोगो का कॉन्सेप्ट दिखेगा...</div>
+      <button type="button" class="btn" id="b5" onclick="run(5)">लोगो बनाएं</button>
+      <div class="out" id="o5">यहाँ आपका AI लोगो दिखेगा...</div>
     </div>
     <div class="card">
       <div class="title" id="t6">🎨 AI फोटो जनरेटर</div>
@@ -76,23 +77,26 @@
     </div>
   </div>
   <script>
+    const wSub = "https://king-ai-backend.";
+    const wDom = "karan9690988584.workers.dev";
+    const BACKEND_URL = wSub + wDom;
     let lang = 'hi';
     const data = {
       hi: {
         btn: 'English', hTitle: 'KING AI PRO में आपका स्वागत है', hSub: 'आपका अपना प्रीमियम और फ्री AI टूल्स प्लेटफॉर्म',
         t: ['✍️ AI कहानी जनरेटर','🎬 YouTube टाइटल जनरेटर','📸 Instagram कैप्शन जनरेटर','🖼️ AI थंबनेल मेकर','🛡️ AI लोगो मेकर','🎨 AI फोटो जनरेटर','#️⃣ AI हैशटैग जनरेटर'],
         p: ['कहानी का विषय लिखें...','वीडियो का विषय लिखें...','पोस्ट के बारे में लिखें...','वीडियो का टॉपिक लिखें...','ब्रांड या चैनल का नाम लिखें...','कैसी फोटो बनानी है लिखें...','पोस्ट का विषय लिखें...'],
-        b: ['कहानी बनाएं','टाइटल बनाएं','कैप्शन बनाएं','थंबनेल आइडिया बनाएं','लोगो आइडिया बनाएं','फोटो बनाएं','हैशटैग निकालें'],
-        o: ['यहाँ आपकी AI कहानी दिखेगी...','यहाँ YouTube टाइटल दिखेंगे...','यहाँ Instagram कैप्शन दिखेंगे...','यहाँ थंबनेल डिजाइन आइडिया दिखेगा...','यहाँ लोगो का कॉन्सेप्ट दिखेगा...','यहाँ आपकी AI फोटो दिखेगी...','यहाँ ट्रेंडिंग हैशटैग दिखेंगे...'],
-        warn: 'कृपया पहले कुछ लिखें!', ok: '✅ तैयार! अगले स्टेप में इसमें असली AI जुड़ेगा।'
+        b: ['कहानी बनाएं','टाइटल बनाएं','कैप्शन बनाएं','थंबनेल बनाएं','लोगो बनाएं','फोटो बनाएं','हैशटैग निकालें'],
+        o: ['यहाँ आपकी AI कहानी दिखेगी...','यहाँ YouTube टाइटल दिखेंगे...','यहाँ Instagram कैप्शन दिखेंगे...','यहाँ थंबनेल डिजाइन और फोटो दिखेगी...','यहाँ आपका AI लोगो दिखेगा...','यहाँ आपकी AI फोटो दिखेगी...','यहाँ ट्रेंडिंग हैशटैग दिखेंगे...'],
+        warn: 'कृपया पहले कुछ लिखें!', wait: '⏳ AI काम कर रहा है, कृपया प्रतीक्षा करें...'
       },
       en: {
         btn: 'हिंदी', hTitle: 'Welcome to KING AI PRO', hSub: 'Your Premium & Free AI Tools Platform',
         t: ['✍️ AI Story Generator','🎬 YouTube Title Generator','📸 Instagram Caption Generator','🖼️ AI Thumbnail Maker','🛡️ AI Logo Maker','🎨 AI Photo Generator','#️⃣ AI Hashtag Generator'],
         p: ['Enter story topic...','Enter video topic...','Describe your post...','Enter video topic...','Enter brand or channel name...','Describe image to create...','Enter post topic...'],
-        b: ['Generate Story','Generate Titles','Generate Captions','Generate Thumbnail Idea','Generate Logo Concept','Generate Photo','Generate Hashtags'],
-        o: ['Your AI story will appear here...','YouTube titles will appear here...','Instagram captions will appear here...','Thumbnail idea will appear here...','Logo concept will appear here...','Your AI photo will appear here...','Trending hashtags will appear here...'],
-        warn: 'Please enter a topic first!', ok: '✅ Ready! Real AI will be connected in the next step.'
+        b: ['Generate Story','Generate Titles','Generate Captions','Generate Thumbnail','Generate Logo','Generate Photo','Generate Hashtags'],
+        o: ['Your AI story will appear here...','YouTube titles will appear here...','Instagram captions will appear here...','Thumbnail design & image will appear here...','Your AI logo will appear here...','Your AI photo will appear here...','Trending hashtags will appear here...'],
+        warn: 'Please enter a topic first!', wait: '⏳ AI is generating, please wait...'
       }
     };
     document.getElementById('langBtn').addEventListener('click', function() {
@@ -108,11 +112,41 @@
         document.getElementById('o'+i).innerText = d.o[i-1];
       }
     });
-    function run(n) {
+    async function run(n) {
       const val = document.getElementById('i'+n).value.trim();
+      const out = document.getElementById('o'+n);
       const d = data[lang];
-      document.getElementById('o'+n).innerText = val ? (val + '\n\n' + d.ok) : d.warn;
+      if (!val) { out.innerText = d.warn; return; }
+      out.innerText = d.wait;
+
+      if (n === 4 || n === 5 || n === 6) {
+        const style = n === 4 ? "youtube thumbnail, high contrast, eye catching, " : (n === 5 ? "professional minimalist vector logo design for " : "");
+        const imgBase = "https://pollinations.ai" + "/prompt/";
+        const imgUrl = imgBase + encodeURIComponent(style + val) + "?nologo=true";
+        out.innerHTML = `<img src="${imgUrl}" alt="AI Generated" />`;
+        return;
+      }
+
+      const langNote = lang === 'hi' ? "Write in Hindi: " : "Write in English: ";
+      const prompts = {
+        1: langNote + "Write a short, engaging story about: " + val,
+        2: langNote + "Give 5 viral clickable YouTube video titles for: " + val,
+        3: langNote + "Write 5 catchy Instagram captions with emojis for: " + val,
+        7: langNote + "Give 20 trending viral hashtags for: " + val
+      };
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompts[n] })
+        });
+        const json = await res.json();
+        out.innerText = json.reply || json.error || "Error";
+      } catch (err) {
+        out.innerText = "Connection Error: " + err.message;
+      }
     }
   </script>
 </body>
-</html>
+  </html>
