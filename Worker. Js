@@ -1,0 +1,28 @@
+export default {
+  async fetch(request, env) {
+    const h = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Content-Type": "application/json"
+    };
+    if (request.method === "OPTIONS") return new Response(null, { headers: h });
+    if (request.method !== "POST") return new Response(JSON.stringify({ ok: true }), { headers: h });
+
+    try {
+      const { prompt } = await request.json();
+      const host = "https://googleapis.com";
+      const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+      const res = await fetch(host + path + env.GEMINI_API_KEY, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "No reply";
+      return new Response(JSON.stringify({ reply }), { headers: h });
+    } catch (e) {
+      return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: h });
+    }
+  }
+};
