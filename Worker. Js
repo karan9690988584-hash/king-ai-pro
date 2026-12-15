@@ -1,28 +1,83 @@
 export default {
   async fetch(request, env) {
-    const h = {
+    const headers = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Content-Type": "application/json"
     };
-    if (request.method === "OPTIONS") return new Response(null, { headers: h });
-    if (request.method !== "POST") return new Response(JSON.stringify({ ok: true }), { headers: h });
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
+
+    if (request.method !== "POST") {
+      return new Response(
+        JSON.stringify({ ok: true, message: "KING AI Backend is running" }),
+        { headers }
+      );
+    }
 
     try {
-      const { prompt } = await request.json();
-      const host = "https://googleapis.com";
-      const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
-      const res = await fetch(host + path + env.GEMINI_API_KEY, {
+      if (!env.GEMINI_API_KEY) {
+        throw new Error("API Key is missing in Cloudflare Secrets");
+      }
+
+      const body = await request.json();
+      const prompt = body.prompt;
+
+      if (!prompt || typeof prompt !== "string") {
+        return new Response(
+          JSON.stringify({ error: "Prompt is required" }),
+          { status: 400, headers }
+        );
+      }
+
+      const url =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+      const res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": env.GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: prompt }]
+            }
+          ]
+        })
       });
+
       const data = await res.json();
-      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "No reply";
-      return new Response(JSON.stringify({ reply }), { headers: h });
-    } catch (e) {
-      return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: h });
+
+      if (!res.ok) {
+        return new Response(
+          JSON.stringify({
+            error: data.error?.message || "Gemini API Error",
+            status: res.status
+          }),
+          { status: 502, headers }
+        );
+      }
+
+      const reply =
+        data?.candidates?.[0]?.content?.parts
+          ?.map(part => part.text || "")
+          .join("\n") || "No reply";
+
+      return new Response(
+        JSON.stringify({ reply }),
+        { headers }
+      );
+
+    } catch (error) {
+      return new Response(
+        JSON.stringify({ error: error.message }),
+        { status: 500, headers }
+      );
     }
   }
 };
